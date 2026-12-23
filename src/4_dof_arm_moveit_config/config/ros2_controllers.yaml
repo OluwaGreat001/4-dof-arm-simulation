@@ -1,0 +1,40 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100 # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    hand_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - waist
+      - shoulder
+      - elbow
+      - pitch
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    gains:
+      waist: {p: 100.0, i: 0.01, d: 10.0}
+      shoulder: {p: 500.0, i: 0.1, d: 20.0}
+      elbow: {p: 500.0, i: 0.1, d: 20.0}
+      pitch: {p: 100.0, i: 0.01, d: 5.0}
+      
+hand_controller:
+  ros__parameters:
+    joints:
+      - gripper_drive
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity

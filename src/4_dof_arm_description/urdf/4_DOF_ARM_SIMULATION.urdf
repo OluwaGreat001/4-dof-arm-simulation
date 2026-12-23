@@ -1,0 +1,452 @@
+<?xml version="1.0"?>
+<!-- Updated 4-DOF Robot Arm URDF for Gazebo Simulation -->
+<robot name="4_dof_arm">
+
+  <!-- WORLD LINK (Fixes base to ground) -->
+  <link name="world"/>
+
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- BASE LINK -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0231795389965938 0.000321944146296031 -0.0091258857740925" rpy="0 0 0" />
+      <mass value="0.667355808378707" />
+      <inertia ixx="0.0036392797717313" ixy="9.66798263332279E-09" ixz="-7.29438355835087E-06" iyy="0.00365434197034043" iyz="3.23429025346886E-10" izz="0.00606099703162598" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- LINK 1 -->
+  <link name="Link_1">
+    <inertial>
+      <origin xyz="-0.0088382263393108 -0.00986605867274705 0.223463146670241" rpy="0 0 0" />
+      <mass value="0.25" />
+      <inertia ixx="0.000341507712013206" ixy="-3.23433215312764E-10" ixz="-5.57264021399514E-07" iyy="0.000350932125141163" iyz="9.66798637127281E-09" izz="5.57686942388108E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/Link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/Link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- WAIST JOINT (270 Servo) -->
+  <joint name="waist" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Link_1" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.3562" upper="2.3562" effort="10.0" velocity="1.0" />
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- LINK 2 -->
+  <link name="Link_2">
+    <inertial>
+      <origin xyz="0.000319254238426987 0.184488153237463 -4.19340946815624E-05" rpy="0 0 0" />
+      <mass value="0.25" />
+      <inertia ixx="0.000225038325935578" ixy="-9.66799191190219E-09" ixz="-3.23417064605307E-10" iyy="6.00280215082284E-05" iyz="-9.16987508018193E-08" izz="0.000208536597972406" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/Link_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.898039215686275 0.913725490196078 0.925490196078431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/Link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- SHOULDER JOINT (270 Servo) -->
+  <joint name="shoulder" type="revolute">
+    <origin xyz="0 -0.0099098 0.28624" rpy="1.5708 0 -1.5708" />
+    <parent link="Link_1" />
+    <child link="Link_2" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.3562" upper="2.3562" effort="10.0" velocity="1.0" />
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- LINK 3 -->
+  <link name="Link_3">
+    <inertial>
+      <origin xyz="0.000157953193314879 0.184488153518271 0.00784689301430893" rpy="0 0 0" />
+      <mass value="0.25" />
+      <inertia ixx="0.000225038326021715" ixy="9.66799002659015E-09" ixz="-3.23411600406044E-10" iyy="6.00280215766227E-05" iyz="9.16987527707604E-08" izz="0.000208536597977322" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/Link_3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.898039215686275 0.913725490196078 0.925490196078431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/Link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ELBOW JOINT (270 Servo) -->
+  <joint name="elbow" type="revolute">
+    <origin xyz="0.000375 0.2454 0" rpy="0 0 0" />
+    <parent link="Link_2" />
+    <child link="Link_3" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.3562" upper="2.3562" effort="10.0" velocity="1.0" />
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- GRIPPER BASE LINK -->
+  <link name="gripper_base_Link">
+    <inertial>
+      <origin xyz="-0.00522995479507653 0.0494645448358796 0.00457026150923895" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="9.53134425084936E-06" ixy="9.64974486456747E-21" ixz="3.19717729393126E-21" iyy="6.4550581524886E-06" iyz="7.34009343738141E-08" izz="4.21955042041708E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_base_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.898039215686275 0.913725490196078 0.925490196078431 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_base_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- PITCH JOINT (270 Servo) -->
+  <joint name="pitch" type="revolute">
+    <origin xyz="0.000125 0.2454 0" rpy="0 0 0" />
+    <parent link="Link_3" />
+    <child link="gripper_base_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.3562" upper="2.3562" effort="10.0" velocity="1.0" />
+    <dynamics damping="0.2" friction="0.05"/>
+  </joint>
+
+  <!-- GRIPPER LINK 1 (Drive Gear) -->
+  <link name="gripper_Link_1">
+    <inertial>
+      <origin xyz="4.33680868994202E-19 0 0.00247773731324215" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="7.11417834694533E-08" ixy="-2.2164920311035E-17" ixz="-6.86216499826889E-22" iyy="7.11417835777415E-08" iyz="-3.06028003511666E-22" izz="8.11683411854323E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_Link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_Link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- GRIPPER DRIVE JOINT (180 Servo) -->
+  <joint name="gripper_drive" type="revolute">
+    <origin xyz="-0.012 0.05813 -0.0034986" rpy="0 1.5708 0" />
+    <parent link="gripper_base_Link" />
+    <child link="gripper_Link_1" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0.0" upper="3.1416" effort="5.0" velocity="1.0" />
+    <dynamics damping="0.1" friction="0.02"/>
+  </joint>
+
+  <!-- JAW CONNECT LINK 2 -->
+  <link name="jaw_connect_Link_2">
+    <inertial>
+      <origin xyz="-0.0154524549751997 0.00121310973923949 -0.00600000000000359" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="3.01476086797761E-09" ixy="8.77197294682828E-09" ixz="-1.32921287592704E-22" iyy="1.14062510348754E-07" iyz="1.65341794467864E-23" izz="1.15851289689867E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/jaw_connect_Link_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/jaw_connect_Link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="connect_left" type="continuous">
+    <origin xyz="-0.003 0.099471 0.0092514" rpy="0 1.5708 0" />
+    <parent link="gripper_base_Link" />
+    <child link="jaw_connect_Link_2" />
+    <axis xyz="0 0 -1" />
+    <mimic joint="gripper_drive" multiplier="1.0" offset="0.0" />
+  </joint>
+
+  <!-- JAW CONNECT LINK 1 -->
+  <link name="jaw_connect_Link_1">
+    <inertial>
+      <origin xyz="0.0154522311194517 0.0012159578245351 0.00599999999999999" rpy="0 0 0" />
+      <mass value="0.01" />
+      <inertia ixx="3.01799823764758E-09" ixy="-8.79244002057524E-09" ixz="1.50250589528146E-22" iyy="1.14059272979084E-07" iyz="1.78610434893682E-23" izz="1.15851289689867E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/jaw_connect_Link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/jaw_connect_Link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="connect_right" type="continuous">
+    <origin xyz="-0.015 0.099471 -0.0012486" rpy="0 1.5708 0" />
+    <parent link="gripper_base_Link" />
+    <child link="jaw_connect_Link_1" />
+    <axis xyz="0 0 1" />
+    <mimic joint="gripper_drive" multiplier="1.0" offset="0.0" />
+  </joint>
+
+  <!-- GRIPPER LINK 2 (Right Large Gear) -->
+  <link name="gripper_Link_2">
+    <inertial>
+      <origin xyz="0.00719272045278584 0.000678499754580009 2.3961333130932E-06" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="7.46436192364801E-08" ixy="-2.54587773159693E-08" ixz="5.4299506804661E-22" iyy="3.42125211698723E-07" iyz="2.83589885035231E-22" izz="4.13078505854706E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_Link_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_Link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="gripper_right_gear" type="continuous">
+    <origin xyz="-0.006 0.07858 -0.0094986" rpy="0 1.5708 0" />
+    <parent link="gripper_base_Link" />
+    <child link="gripper_Link_2" />
+    <axis xyz="0 0 1" />
+    <mimic joint="gripper_drive" multiplier="1.0" offset="0.0" />
+  </joint>
+
+  <!-- GRIPPER JAW LINK 1 (Right Jaw) -->
+  <link name="gripper_jaw_Link_1">
+    <inertial>
+      <origin xyz="-0.00576517150259281 0.0242053469256348 -0.00300000000000008" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="9.36279619126027E-07" ixy="1.43692646755667E-07" ixz="-4.79309939302267E-22" iyy="5.81002960625261E-08" iyz="3.26775538687823E-21" izz="9.89580805434312E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_jaw_Link_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_jaw_Link_1.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jaw_right" type="continuous">
+    <origin xyz="0.030863 0.0029114 0" rpy="0 0 0" />
+    <parent link="gripper_Link_2" />
+    <child link="gripper_jaw_Link_1" />
+    <axis xyz="0 0 -1" />
+    <mimic joint="gripper_drive" multiplier="1.0" offset="0.0" />
+  </joint>
+
+  <!-- GRIPPER LINK 3 (Left Large Gear - Mimic) -->
+  <link name="gripper_Link_3">
+    <inertial>
+      <origin xyz="-0.00677803237947732 0.00104808627464303 -0.00295430855943377" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="8.47430998646374E-08" ixy="2.01567084111398E-08" ixz="1.32304314054169E-16" iyy="3.5438048213581E-07" iyz="-3.4546938355806E-17" izz="4.35323356251457E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_Link_3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_Link_3.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="gripper_left_gear" type="continuous">
+    <origin xyz="-0.003 0.07858 0.017501" rpy="0 1.5708 0" />
+    <parent link="gripper_base_Link" />
+    <child link="gripper_Link_3" />
+    <axis xyz="0 0 -1" />
+    <mimic joint="gripper_drive" multiplier="1.0" offset="0.0" />
+  </joint>
+
+  <!-- GRIPPER JAW LINK 2 (Left Jaw) -->
+  <link name="gripper_jaw_Link_2">
+    <inertial>
+      <origin xyz="0.00575292258237618 0.0242082610694332 -9.36750677027476E-17" rpy="0 0 0" />
+      <mass value="0.02" />
+      <inertia ixx="9.36424814494191E-07" ixy="-1.43248204455876E-07" ixz="5.38597104599635E-22" iyy="5.79551006943675E-08" iyz="3.68113461324419E-21" izz="9.89580805434317E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_jaw_Link_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.780392156862745 0.76078431372549 0.741176470588235 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://4_dof_arm_description/meshes/gripper_jaw_Link_2.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="jaw_left" type="continuous">
+    <origin xyz="-0.030853 0.0029016 -0.006" rpy="0 0 0" />
+    <parent link="gripper_Link_3" />
+    <child link="gripper_jaw_Link_2" />
+    <axis xyz="0 0 1" />
+    <mimic joint="gripper_drive" multiplier="1.0" offset="0.0" />
+  </joint>
+
+  <!-- ROS2 CONTROL GAZEBO INTERFACE -->
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <joint name="waist">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="shoulder">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="elbow">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="pitch">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="gripper_drive">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- Gazebo ROS 2 Control Plugin -->
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <parameters>$(find 4_dof_arm_description)/config/ros2_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- GAZEBO_GRIPPER_FIX -->
+  <gazebo reference="gripper_Link_1"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+  <gazebo reference="gripper_Link_2"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+  <gazebo reference="gripper_Link_3"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+  <gazebo reference="jaw_connect_Link_1"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+  <gazebo reference="jaw_connect_Link_2"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+  <gazebo reference="gripper_jaw_Link_1"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+  <gazebo reference="gripper_jaw_Link_2"><selfCollide>false</selfCollide><gravity>false</gravity></gazebo>
+</robot>  

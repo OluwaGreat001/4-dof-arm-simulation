@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: 4_dof_arm_description
+    relative_path: urdf/4_DOF_ARM_SIMULATION.urdf
+  srdf:
+    relative_path: config/4_dof_arm.srdf
+  package_settings:
+    author_name: Adeleke Great
+    author_email: great.adeleke.o@gmail.com
+    generated_timestamp: 1791915398
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

@@ -1,0 +1,8 @@
+# Default initial positions for 4_dof_arm's ros2_control fake system
+
+initial_positions:
+  elbow: 0
+  gripper_drive: 0
+  pitch: 0
+  shoulder: 0
+  waist: 0
